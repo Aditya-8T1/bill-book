@@ -1,7 +1,8 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 /**
  * Writes the service worker after the build, listing every built file so the
@@ -31,6 +32,7 @@ function offline(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), offline()],
+  plugins: [react(), tailwindcss(), offline()],
+  resolve: { alias: { "@": resolve(process.cwd(), "src") } },
   test: { environment: "node" },
 } as never);
