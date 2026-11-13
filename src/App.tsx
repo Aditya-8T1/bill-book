@@ -25,7 +25,11 @@ const TABS = [
 
 export default function App() {
   const { data, setData, saveFailed } = useData();
-  const [tab, setTab] = useState<Tab>(data.shop ? "bill" : "shop");
+  const [tab, setTab] = useState<Tab>(() => {
+    // Home-screen shortcuts open /?tab=today etc.
+    const t = new URLSearchParams(location.search).get("tab") as Tab | null;
+    return !data.shop ? "shop" : t && TABS.some(([k]) => k === t) ? t : "bill";
+  });
   const [viewing, setViewing] = useState<{ id: string; fresh: boolean } | null>(null);
   const [draft, setDraft] = useState<Draft>(() => newDraft(data.shop));
   const online = useOnline();

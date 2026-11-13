@@ -90,7 +90,7 @@ export function NewBill({
           </Card>
         ) : (
           <div className="relative">
-            <div className="grid max-h-[284px] grid-cols-2 gap-2 overflow-y-auto pb-1 min-[400px]:grid-cols-3">
+            <div className="-m-1.5 grid max-h-[296px] grid-cols-2 gap-2 overflow-y-auto p-1.5 min-[400px]:grid-cols-3">
               {shown.map((it) => {
                 const n = inBill(it.name, it.price);
                 return (

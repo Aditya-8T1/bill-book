@@ -83,6 +83,8 @@ _(add screenshot of Bill Book on your home screen)_
 ## How it's built
 
 - **Vite + React + TypeScript.** It is a static site with no server and no login, and it has nothing to send anywhere.
+- **Interface.** shadcn/ui components (Radix UI + Tailwind CSS) and Framer Motion: the total rolls as items are added, a saved bill prints out like a receipt, and item editing uses bottom sheets. The design takes its colours from a red cloth-bound khata ledger.
+- **Installable like a store app.** The web app manifest has screenshots and shortcuts (New bill, Today's sales), so Android shows a full install sheet.
 - **Money in paise.** All amounts are whole numbers of paise, so values like 0.1 + 0.2 never go wrong. Each step rounds to the nearest paisa.
 - **QR made on the phone.** The `qrcode` package is bundled into the app, so the QR is drawn without internet.
 - **Offline.** A small service worker, generated at build time, lists every built file and caches it on the first visit.

@@ -19,7 +19,7 @@ function offline(): Plugin {
         for (const f of readdirSync(dir)) {
           const p = join(dir, f);
           if (statSync(p).isDirectory()) walk(p);
-          else if (f !== "sw.js") files.push("/" + relative(dist, p).split("\\").join("/"));
+          else if (f !== "sw.js" && !p.includes("screenshots")) files.push("/" + relative(dist, p).split("\\").join("/"));
         }
       };
       walk(dist);

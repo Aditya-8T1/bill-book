@@ -2,8 +2,6 @@
 const { chromium, devices } = require("playwright");
 const jsQR = require("jsqr");
 const fs = require("fs");
-// Run: npm run build && npx vite preview --port 4174, then: node docs/e2e-check.cjs out
-// Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium).
 const URL = process.env.URL || "http://localhost:4174/";
 const OUT = process.argv[2] || "e2e-out";
 fs.mkdirSync(OUT, { recursive: true });
@@ -48,14 +46,14 @@ const BILLS = [
         await f.blur();
       }
     }
-    await page.getByRole("group", { name: "Discount type" }).getByRole("button", { name: b.disc[0] === "pct" ? "%" : "₹" }).click();
+    await page.getByRole("group", { name: "Discount type" }).getByRole("radio", { name: b.disc[0] === "pct" ? "%" : "₹" }).click();
     const d = page.getByLabel("Discount", { exact: true });
     await d.fill(String(b.disc[1]));
     await d.blur();
-    await page.locator("#tax").selectOption(String(b.tax));
-    await page.getByRole("group", { name: "Payment mode" }).getByRole("button", { name: b.cash ? "Cash" : "UPI" }).click();
+    await page.getByRole("group", { name: "Tax (GST)" }).getByRole("radio", { name: b.tax === 0 ? "None" : `${b.tax}%`, exact: true }).click();
+    await page.getByRole("group", { name: "Payment mode" }).getByRole("radio", { name: b.cash ? "Cash" : "UPI" }).click();
     if (n === 1) {
-      await page.getByRole("button", { name: "+ Customer name and number" }).click();
+      await page.getByRole("button", { name: "Customer name and number" }).click();
       await page.getByLabel("Customer name").fill("Ravi");
       await page.getByLabel("Customer WhatsApp number").fill("98860 11223");
       await page.screenshot({ path: OUT + "/1-new-bill.png" });
@@ -93,7 +91,7 @@ const BILLS = [
       log("   wa.me opened:", popup ? popup.url() : "(blocked offline / none)");
       if (popup) await popup.close();
     }
-    await page.getByRole("button", { name: "+ New bill" }).click();
+    await page.getByRole("button", { name: "New bill" }).click();
   }
 
   // Still offline: reload the whole app, bills must still be there.
@@ -121,7 +119,7 @@ const BILLS = [
   check(man.errors.length === 0, "manifest has no errors");
 
   // Items + shop screens
-  await page.getByRole("button", { name: "← Back" }).click();
+  await page.getByRole("button", { name: "Back" }).click();
   await page.getByRole("button", { name: "Items", exact: true }).click();
   await page.screenshot({ path: OUT + "/4-items.png" });
   await page.getByRole("button", { name: "Shop", exact: true }).click();

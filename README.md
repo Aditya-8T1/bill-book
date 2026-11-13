@@ -48,4 +48,4 @@ upi://pay?pa=<your UPI ID>&pn=<shop name>&am=<total, 2 decimals>&cu=INR&tn=Bill 
 
 ## Stack
 
-Vite, React 18 and TypeScript. The `qrcode` package draws the QR. The service worker is generated at build time and needs no other library. There is no server and no account: data stays in the browser's storage on the phone.
+Vite, React 18 and TypeScript. The interface uses shadcn/ui components (Radix UI + Tailwind CSS) and Framer Motion for animation, with the fonts bundled so they work offline. The `qrcode` package draws the QR. The service worker is generated at build time and needs no other library. There is no server and no account: data stays in the browser's storage on the phone.
