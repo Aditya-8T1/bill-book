@@ -48,7 +48,11 @@ export const EMPTY: Data = { shop: null, items: [], bills: [], nextNo: 101 };
 export function load(): Data {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...EMPTY, ...(JSON.parse(raw) as Data) } : EMPTY;
+    if (!raw) return EMPTY;
+    const d: Data = { ...EMPTY, ...(JSON.parse(raw) as Data) };
+    // Sample shops loaded before the "sample" flag existed.
+    if (d.sample === undefined && d.shop?.upiId === "sharmastores@okaxis") d.sample = true;
+    return d;
   } catch {
     return EMPTY;
   }
