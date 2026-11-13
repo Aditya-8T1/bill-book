@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { billDate, billPng, billUpiLink, downloadBlob, shareBill } from "./lib/billImage";
 import { computeTotals, lineAmount, qtyLabel, rupees, toPaise, type Discount, type Line } from "./lib/money";
-import { SAMPLE, dayKey, uid, useData, type Bill, type Data, type Item, type Shop } from "./lib/store";
+import { EMPTY, SAMPLE, dayKey, uid, useData, type Bill, type Data, type Item, type Shop } from "./lib/store";
 import { isUpiId } from "./lib/upi";
 
 type Tab = "bill" | "today" | "items" | "shop";
@@ -68,7 +68,17 @@ export default function App() {
           />
         ) : tab === "bill" ? (
           data.shop ? (
-            <NewBill items={data.items} shop={data.shop} draft={draft} setDraft={setDraft} onSave={saveBill} nextNo={data.nextNo} goItems={() => setTab("items")} />
+            <>
+              {data.sample && (
+                <p className="banner info small">
+                  You're trying a sample shop.{" "}
+                  <button className="link" onClick={() => setTab("shop")}>
+                    Set up your own shop
+                  </button>
+                </p>
+              )}
+              <NewBill items={data.items} shop={data.shop} draft={draft} setDraft={setDraft} onSave={saveBill} nextNo={data.nextNo} goItems={() => setTab("items")} />
+            </>
           ) : (
             <Empty title="Set up your shop first" body="Add your shop name and UPI ID, then your items." action="Set up shop" onAction={() => setTab("shop")} />
           )
@@ -78,16 +88,23 @@ export default function App() {
           <Items items={data.items} setItems={(items) => update((d) => ({ ...d, items }))} />
         ) : (
           <ShopScreen
+            key={data.shop ? "edit" : "new"}
             data={data}
             onSave={(shop) => {
-              update((d) => ({ ...d, shop }));
+              update((d) => ({ ...d, shop, sample: false }));
               setDraft((dr) => (dr.lines.length ? dr : newDraft(shop)));
               setTab(data.items.length ? "bill" : "items");
             }}
             onSample={() => {
-              update((d) => ({ ...d, shop: SAMPLE.shop, items: d.items.length ? d.items : SAMPLE.items.map((i) => ({ ...i, id: uid() })) }));
+              update((d) => ({ ...d, shop: SAMPLE.shop, sample: true, items: d.items.length ? d.items : SAMPLE.items.map((i) => ({ ...i, id: uid() })) }));
               setDraft(newDraft(SAMPLE.shop));
               setTab("bill");
+            }}
+            onRemove={() => {
+              update(() => ({ ...EMPTY }));
+              setDraft(newDraft(null));
+              setViewing(null);
+              setTab("shop");
             }}
             install={install}
           />
@@ -561,7 +578,8 @@ function Items({ items, setItems }: { items: Item[]; setItems: (i: Item[]) => vo
 
 /* ---------------- Shop profile ---------------- */
 
-function ShopScreen({ data, onSave, onSample, install }: { data: Data; onSave: (s: Shop) => void; onSample: () => void; install: (() => void) | null }) {
+function ShopScreen({ data, onSave, onSample, onRemove, install }: { data: Data; onSave: (s: Shop) => void; onSample: () => void; onRemove: () => void; install: (() => void) | null }) {
+  const [confirm, setConfirm] = useState(false);
   const [s, setS] = useState<Shop>(data.shop ?? { name: "", address: "", phone: "", upiId: "", upiName: "", gstin: "", defaultTax: 0 });
   const upiOk = !s.upiId || isUpiId(s.upiId);
   const f = (k: keyof Shop) => (e: React.ChangeEvent<HTMLInputElement>) => setS({ ...s, [k]: e.target.value });
@@ -570,6 +588,14 @@ function ShopScreen({ data, onSave, onSample, install }: { data: Data; onSave: (
       <div className="title-row">
         <h1>{data.shop ? "Shop" : "Set up your shop"}</h1>
       </div>
+      {data.sample && (
+        <section className="card intro">
+          <p>This is a sample shop with sample items{data.bills.length ? ` and ${data.bills.length} test bill${data.bills.length === 1 ? "" : "s"}` : ""}. Remove it to start fresh with your own shop.</p>
+          <button className="btn primary" onClick={onRemove}>
+            Remove sample, set up my shop
+          </button>
+        </section>
+      )}
       {!data.shop && (
         <section className="card intro">
           <p>Make bills, show a UPI QR for the exact amount, and share bills on WhatsApp. Works without internet; everything stays on this phone.</p>
@@ -640,6 +666,34 @@ function ShopScreen({ data, onSave, onSample, install }: { data: Data; onSave: (
           {data.bills.length} bill{data.bills.length === 1 ? "" : "s"} saved on this phone. Bills are never uploaded.
         </p>
       </section>
+      {data.shop && (
+        <section className="card danger-zone">
+          <h3>Remove shop</h3>
+          {confirm ? (
+            <>
+              <p className="small">
+                This deletes {data.shop.name}, its {data.items.length} item{data.items.length === 1 ? "" : "s"} and {data.bills.length} bill{data.bills.length === 1 ? "" : "s"} from this phone. It can't be undone.
+                {data.bills.length > 0 && !data.sample && " Export your sales as CSV first if you need them."}
+              </p>
+              <div className="two-btn">
+                <button className="btn ghost" onClick={() => setConfirm(false)}>
+                  Cancel
+                </button>
+                <button className="btn danger" onClick={onRemove}>
+                  Yes, remove
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="muted small">Delete this shop and everything saved with it, then set up a new one.</p>
+              <button className="btn ghost danger-text" onClick={() => setConfirm(true)}>
+                Remove shop
+              </button>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

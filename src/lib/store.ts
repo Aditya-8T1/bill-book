@@ -38,10 +38,12 @@ export interface Data {
   items: Item[];
   bills: Bill[];
   nextNo: number;
+  /** True while the demo shop and items from SAMPLE are loaded. */
+  sample?: boolean;
 }
 
 const KEY = "billbook.v1";
-const EMPTY: Data = { shop: null, items: [], bills: [], nextNo: 101 };
+export const EMPTY: Data = { shop: null, items: [], bills: [], nextNo: 101 };
 
 export function load(): Data {
   try {

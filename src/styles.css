@@ -55,6 +55,11 @@ h3 { font-size: 0.95rem; margin: 0 0 10px; color: var(--muted); font-weight: 600
 
 .banner { margin: 0; padding: 10px 12px; border-radius: 10px; }
 .banner.bad { background: #fde8e6; color: var(--bad); margin: 10px 16px 0; }
+.banner.info { background: var(--blue-soft); color: var(--ink); margin-bottom: 14px; }
+.banner.info .link { padding: 0; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.danger-text { color: var(--bad); }
+.danger-zone p { margin: 0 0 12px; line-height: 1.45; }
 .banner.warn { background: var(--warn-bg); color: #7a5200; }
 small.bad { color: var(--bad); }
 
