@@ -4,7 +4,7 @@ const CACHE = "billbook-__VERSION__";
 const FILES = __FILES__;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -25,5 +25,5 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   // Files: saved copy first (they never change; names include a hash).
-  event.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+  event.respondWith(caches.match(req).then((hit) => hit || fetch(req, { cache: "no-cache" })));
 });
