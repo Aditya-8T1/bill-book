@@ -3,8 +3,8 @@
 **Project 7, Week 2: BSERC GenAI Internship**
 Aditya Tomar
 
-- Live app: _(add Vercel link)_
-- Code: _(add GitHub link)_
+- Live app: https://bill-book-jade.vercel.app
+- Code: https://github.com/Aditya-8T1/bill-book (private)
 
 ## The brief
 

@@ -1,5 +1,7 @@
 # Bill Book
 
+Live: https://bill-book-jade.vercel.app
+
 A billing app for a small shop. Make a bill, show a UPI QR code for the exact total, and share the bill on WhatsApp as an image. It keeps working when the network drops.
 
 BSERC GenAI Internship, Week 2, Project 7.
