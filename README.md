@@ -49,3 +49,9 @@ upi://pay?pa=<your UPI ID>&pn=<shop name>&am=<total, 2 decimals>&cu=INR&tn=Bill 
 ## Stack
 
 Vite, React 18 and TypeScript. The interface uses shadcn/ui components (Radix UI + Tailwind CSS) and Framer Motion for animation, with the fonts bundled so they work offline. The `qrcode` package draws the QR. The service worker is generated at build time and needs no other library. There is no server and no account: data stays in the browser's storage on the phone.
+
+## Licence
+
+Copyright © 2026 Aditya Tomar. All rights reserved.
+
+This repository is public so the work can be viewed as part of my portfolio. It is not open source: please don't copy, reuse or resubmit it without my permission. Details are in [LICENSE](LICENSE). Third-party parts keep their own licences.
